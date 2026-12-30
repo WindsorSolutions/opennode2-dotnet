@@ -57,3 +57,19 @@ function ON2SetTextBoxPositionToEnd(testBox) {
     }
     return false;
 }
+
+// This window pageshow listner is to counteract the spinner, which will
+// display endlessly on backbutton bfcache loaded pages after Transaction Detail
+// for Schedules, ActivitySearch or Dashboard
+// see https://windsorsolutions.atlassian.net/browse/INTER-346
+// This counteracts the spinner that starts after 300 ms of waiting,
+// by canceling it's effects if it is loaded from bfcache
+// spinner code cannot be modified directly as it lives in  ASP.NET AJAX client library
+window.addEventListener('pageshow', (event) => {
+    if (event.persisted) {
+        setTimeout(() => {
+            var els = document.querySelectorAll('[id$="UpdateProgress"]');
+            for (var i = 0; i < els.length; i++) { els[i].style.display = 'none'; }
+        }, 400) // end timeout
+    } // end event.persisted. 
+    });
