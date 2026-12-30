@@ -61,7 +61,7 @@ function ON2SetTextBoxPositionToEnd(testBox) {
 // This window pageshow listner is to counteract the spinner, which will
 // display endlessly on backbutton bfcache loaded pages after Transaction Detail
 // for Schedules, ActivitySearch or Dashboard
-// see https://windsorsolutions.atlassian.net/browse/INTER-346
+// see https://windsorsolutions.atlassian.net/browse/INTER-347
 // This counteracts the spinner that starts after 300 ms of waiting,
 // by canceling it's effects if it is loaded from bfcache
 // spinner code cannot be modified directly as it lives in  ASP.NET AJAX client library
